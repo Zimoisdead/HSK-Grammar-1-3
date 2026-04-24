@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> by 子默 | HSK Grammar points 1-3 </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b; /* Zinc 950 */
+            --surface: #18181b; /* Zinc 900 */
+            --surface-hover: #27272a; /* Zinc 800 */
+            --border: #27272a;
+            --border-highlight: #3f3f46;
+            --text-main: #f4f4f5; /* Zinc 50 */
+            --text-dim: #a1a1aa; /* Zinc 400 */
+            --primary: #10b981; /* Emerald 500 */
+            --primary-glow: rgba(16, 185, 129, 0.2);
+            --gold: #fbbf24; /* Amber 400 */
+            --gold-dim: #d97706;
+            --danger: #ef4444;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(152,100%,34%,0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(38,100%,50%,0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .mode-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 0.75rem 1.5rem;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--border-highlight);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .mode-btn.active {
+            background: var(--surface);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .section {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .section:hover {
+            border-color: var(--border-highlight);
+        }
+
+        .section-header {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.02);
+            transition: var(--transition);
+        }
+
+        .section-header:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .section-header .icon-wrapper {
+            color: var(--primary);
+            margin-right: 12px;
+        }
+
+        .section-header .chevron {
+            color: var(--text-dim);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section.open .chevron {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease-out;
+        }
+
+        .section.open .section-content {
+            grid-template-rows: 1fr;
+        }
+
+        .content-inner {
+            overflow: hidden;
+            padding: 0 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .section.open .content-inner {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            opacity: 1;
+        }
+
+        .grammar-card {
+            background: var(--bg);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .grammar-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            border-color: var(--border-highlight);
+            border-left-color: var(--gold);
+        }
+
+        .grammar-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grammar-title i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .formula {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin: 1rem 0;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .memory-hook {
+            font-style: italic;
+            color: var(--text-dim);
+            margin: 1rem 0;
+            padding-left: 16px;
+            border-left: 2px solid var(--border-highlight);
+            font-size: 0.95rem;
+        }
+
+        .examples {
+            margin: 1.5rem 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+        }
+
+        .example-row {
+            display: flex;
+            flex-direction: column;
+            padding: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .example-row:last-child {
+            border-bottom: none;
+        }
+
+        .example-zh {
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .example-en {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .test-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .test-question {
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .answer-hidden {
+            display: none;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            margin-top: 12px;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.05rem;
+            animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            background: var(--surface-hover);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: var(--border-highlight);
+            border-color: var(--text-dim);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+            border-color: #059669;
+        }
+
+        /* Flashcard Mode Styling */
+        .flashcard-container {
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .flashcard-header {
+            margin-bottom: 2rem;
+        }
+
+        .flashcard-header h2 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .flashcard {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            margin: 0 auto 2rem auto;
+            max-width: 600px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .flashcard:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-5px);
+        }
+
+        .flashcard .english {
+            font-weight: 500;
+            color: var(--text-dim);
+            transition: var(--transition);
+        }
+
+        .flashcard .chinese {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 1.5rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .flashcard.revealed .chinese {
+            display: block;
+        }
+
+        .flashcard.revealed .english {
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dim);
+            font-weight: 500;
+            background: var(--surface);
+            padding: 10px 20px;
+            border-radius: 99px;
+            display: inline-flex;
+            border: 1px solid var(--border);
+        }
+
+        .streak-counter {
+            color: var(--gold);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .example-row {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .example-zh {
+                margin-bottom: 0;
+            }
+            
+            .example-en {
+                text-align: right;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .mode-tabs { flex-direction: column; }
+            .flashcard { min-height: 200px; padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><i class="fas fa-yin-yang"></i> 加油！</h1>
+        <p> by 子默  · HSK Grammar 1-3  </p>
+        <div class="mode-tabs">
+            <button class="mode-btn active" id="learnModeBtn"><i class="fas fa-book-open"></i> Learn Mode</button>
+            <button class="mode-btn" id="flashcardModeBtn"><i class="fas fa-layer-group"></i> Flashcard Quiz</button>
+        </div>
+    </header>
+
+    <div id="learnMode">
+        <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div><i class="fas fa-seedling icon-wrapper"></i> HSK 1 · Aray Halwa Hai!</div>
+                <i class="fas fa-chevron-down chevron"></i>
+            </div>
+            <div class="section-content">
+                <div class="content-inner" id="hsk1-cards"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div><i class="fas fa-tree icon-wrapper"></i> HSK 2 · Bhai Ye Kya Hai? </div>
+                <i class="fas fa-chevron-down chevron"></i>
+            </div>
+            <div class="section-content">
+                <div class="content-inner" id="hsk2-cards"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div><i class="fas fa-dragon icon-wrapper"></i> HSK 3 · Dimagh Ki Dahi </div>
+                <i class="fas fa-chevron-down chevron"></i>
+            </div>
+            <div class="section-content">
+                <div class="content-inner" id="hsk3-cards"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="flashcardMode" style="display: none;">
+        <div class="flashcard-container">
+            <div class="flashcard-header">
+                <h2><i class="fas fa-bolt"></i> Rapid Fire Training</h2>
+                <p style="color: var(--text-dim);">Translate aloud, then tap the card to reveal.</p>
+            </div>
+            
+            <div class="stats-bar">
+                <span><i class="fas fa-tasks"></i> <span id="fcProgress">1/10</span></span>
+                <span class="streak-counter"><i class="fas fa-fire"></i> Streak: <span id="fcStreak">0</span></span>
+            </div>
+
+            <div class="flashcard" id="flashcard" onclick="revealFlashcard()">
+                <div class="english" id="fcEnglish">Loading...</div>
+                <div class="chinese" id="fcChinese"></div>
+            </div>
+            
+            <div class="controls" id="fcControls">
+                <button class="btn" id="revealBtn" onclick="revealFlashcard()"><i class="fas fa-eye"></i> Reveal</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextFlashcard()" style="display:none;"><i class="fas fa-forward"></i> Next Card</button>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <button class="btn" id="resetQuizBtn" onclick="resetQuiz()"><i class="fas fa-redo"></i> Reset Session</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ---------- GRAMMAR DATA (EXHAUSTIVE HSK 1–3, OFFICIAL INVENTORY) ----------
+// BUG FIX: The missing closing brace '};' has been added at the very end of this object block.
+const grammarData = {
+    hsk1: [
+        {
+            title: "是 (shì) – The Identity Link",
+            formula: "Subject + 是 + Noun",
+            memory: "Imagine a lion in a suit who says 'Sure, I am a gentleman.' 是 is his identity.",
+            examples: [
+                { zh: "我是学生。", en: "I am a student." },
+                { zh: "这是我的书。", en: "This is my book." },
+                { zh: "他是医生。", en: "He is a doctor." },
+                { zh: "那不是你的杯子。", en: "That is not your cup." }
+            ],
+            test: { q: "She is a teacher.", a: "她是老师。(Tā shì lǎoshī.)" }
+        },
+        {
+            title: "有 (yǒu) – Possession & Existence",
+            formula: "Subject + 有 + Object  /  Place + 有 + Object",
+            memory: "A pirate with a belly full of gold shouting 'Yo! I have treasure!'",
+            examples: [
+                { zh: "我有一个哥哥。", en: "I have an older brother." },
+                { zh: "桌子上有一本书。", en: "There is a book on the table." },
+                { zh: "他没有钱。", en: "He doesn't have money." },
+                { zh: "学校里有一个图书馆。", en: "There is a library in the school." }
+            ],
+            test: { q: "There are three apples on the table.", a: "桌子上有三个苹果。(Zhuōzi shàng yǒu sān ge píngguǒ.)" }
+        },
+        {
+            title: "Possessive 的 (de)",
+            formula: "Noun/Pronoun + 的 + Noun",
+            memory: "的 is like a sticky 'apostrophe s' that glues owner and thing together.",
+            examples: [
+                { zh: "我的手机。", en: "My cell phone." },
+                { zh: "老师的书。", en: "The teacher's book." },
+                { zh: "这是妈妈做的饭。", en: "This is the food mom made." }
+            ],
+            test: { q: "His cup is on the table.", a: "他的杯子在桌子上。(Tā de bēizi zài zhuōzi shàng.)" }
+        },
+        {
+            title: "Adjective Predicate (No 是!)",
+            formula: "Subject + (很) + Adjective",
+            memory: "Adjectives hate '是'. They just walk onto the stage alone. 很 is often just a polite companion.",
+            examples: [
+                { zh: "这个苹果很大。", en: "This apple is big." },
+                { zh: "今天不冷。", en: "Today is not cold." },
+                { zh: "我很好。", en: "I'm fine." },
+                { zh: "他的房间很小。", en: "His room is very small." }
+            ],
+            test: { q: "Chinese food is delicious.", a: "中国菜很好吃。(Zhōngguó cài hěn hǎochī.)" }
+        },
+        {
+            title: "会 / 能 / 想 / 可以 – Modal Verbs",
+            formula: "Subject + 会/能/想/可以 + Verb",
+            memory: "会 = learned skill; 能 = physical ability/possibility; 想 = desire; 可以 = permission.",
+            examples: [
+                { zh: "我会说汉语。", en: "I can speak Chinese (learned)." },
+                { zh: "我能游一千米。", en: "I can swim 1000 meters (physical)." },
+                { zh: "我想喝水。", en: "I want to drink water." },
+                { zh: "我可以坐这儿吗？", en: "May I sit here?" }
+            ],
+            test: { q: "Can you come tomorrow? (possibility)", a: "你明天能来吗？(Nǐ míngtiān néng lái ma?)" }
+        },
+        {
+            title: "Negation 不 (bù) & 没 (méi)",
+            formula: "不 + Verb/Adj (general/negation)  /  没 + 有 (no possession)  /  没 + Verb (past action negation)",
+            memory: "不 is a straight 'no'; 没 is 'not yet / didn't'.",
+            examples: [
+                { zh: "我不是学生。", en: "I am not a student." },
+                { zh: "我不去。", en: "I'm not going." },
+                { zh: "我没有钱。", en: "I don't have money." },
+                { zh: "他没来。", en: "He didn't come." }
+            ],
+            test: { q: "I didn't eat breakfast.", a: "我没吃早饭。(Wǒ méi chī zǎofàn.)" }
+        },
+        {
+            title: "Measure Words (个, 本, 口, 块, 岁, 只, 条, 杯)",
+            formula: "Number + Measure Word + Noun",
+            memory: "A shelf of labelled boxes – always pick the right box to count. 个 is the joker.",
+            examples: [
+                { zh: "一个人", en: "one person" },
+                { zh: "一本书", en: "one book" },
+                { zh: "三口人", en: "three family members" },
+                { zh: "一块钱", en: "one yuan" },
+                { zh: "八岁", en: "eight years old" },
+                { zh: "一只猫", en: "one cat" },
+                { zh: "一条裤子", en: "one pair of pants" },
+                { zh: "一杯水", en: "a cup of water" }
+            ],
+            test: { q: "I have two Chinese books.", a: "我有两本中文书。(Wǒ yǒu liǎng běn Zhōngwén shū.)" }
+        },
+        {
+            title: "Questions: 吗 / A-not-A / 呢 / 吧",
+            formula: "Statement + 吗？ / Verb+不+Verb? / …呢？(what about) / …吧？(supposition)",
+            memory: "吗 is a question mark sound, A-not-A is a toggle, 呢 echoes the topic, 吧 is a guess.",
+            examples: [
+                { zh: "你好吗？", en: "How are you?" },
+                { zh: "你去不去？", en: "Are you going?" },
+                { zh: "我的书呢？", en: "What about my book?" },
+                { zh: "你是中国人吧？", en: "You're Chinese, right?" }
+            ],
+            test: { q: "Ask 'Is this your bag?'", a: "这是你的包吗？(Zhè shì nǐ de bāo ma?)" }
+        },
+        {
+            title: "Question Words (谁, 什么, 哪儿, 哪, 几, 多少)",
+            formula: "Question word fills the blank (no word order change)",
+            memory: "Chinese leaves the sentence skeleton intact; just slot the question word where the answer would go.",
+            examples: [
+                { zh: "这是谁？", en: "Who is this?" },
+                { zh: "你叫什么名字？", en: "What's your name?" },
+                { zh: "你去哪儿？", en: "Where are you going?" },
+                { zh: "你要哪个？", en: "Which one do you want?" },
+                { zh: "你家有几口人？", en: "How many people in your family?" },
+                { zh: "这个多少钱？", en: "How much is this?" }
+            ],
+            test: { q: "Ask 'Where is the teacher?'", a: "老师在哪儿？(Lǎoshī zài nǎr?)" }
+        },
+        {
+            title: "在 (zài) – Location & Progressive",
+            formula: "Subject + 在 + Place + Verb  /  Subject + 在 + Verb (action in progress)",
+            memory: "在 is a pin on a map. For now, it mainly marks where you are or where you do something.",
+            examples: [
+                { zh: "我在家。", en: "I am at home." },
+                { zh: "他在学校吃饭。", en: "He eats at school." },
+                { zh: "杯子在桌子上。", en: "The cup is on the table." }
+            ],
+            test: { q: "I study in the library.", a: "我在图书馆学习。(Wǒ zài túshūguǎn xuéxí.)" }
+        },
+        {
+            title: "来 / 去 – Come & Go",
+            formula: "来 (toward speaker) / 去 (away) + Place/Verb",
+            memory: "Picture yourself on a line: 来 pulls things to you, 去 pushes them away.",
+            examples: [
+                { zh: "请进来。", en: "Please come in." },
+                { zh: "我去学校。", en: "I'm going to school." },
+                { zh: "他回家了。", en: "He went home." }
+            ],
+            test: { q: "Come here!", a: "过来！(Guòlái!)" }
+        },
+        {
+            title: "Time Words & Order (Time + Place + Action)",
+            formula: "Subject + Time + Place + Verb + Object",
+            memory: "Chinese is chronological: When > Where > Action.",
+            examples: [
+                { zh: "我今天早上在学校看书。", en: "I read at school this morning." },
+                { zh: "她晚上八点回家。", en: "She goes home at 8 PM." }
+            ],
+            test: { q: "Yesterday I ate Chinese food at a restaurant.", a: "昨天我在饭馆吃了中国菜。(Zuótiān wǒ zài fànguǎn chīle Zhōngguó cài.)" }
+        },
+        {
+            title: "都 (dōu) & 也 (yě) – All & Also",
+            formula: "Subject + 也/都 + Verb/Adj",
+            memory: "也 is 'also', 都 is 'all'. They chase the subject like loyal shadows.",
+            examples: [
+                { zh: "我们都是学生。", en: "We are all students." },
+                { zh: "我也爱吃中国菜。", en: "I also love Chinese food." }
+            ],
+            test: { q: "They all want to go.", a: "他们都想去。(Tāmen dōu xiǎng qù.)" }
+        },
+        {
+            title: "太...了 (tài...le) – Excessively",
+            formula: "太 + Adjective + 了",
+            memory: "太...了 is the drama queen pattern – 'too much!'",
+            examples: [
+                { zh: "太贵了！", en: "Too expensive!" },
+                { zh: "太好了！", en: "Great!" },
+                { zh: "你太好了。", en: "You're too kind." }
+            ],
+            test: { q: "This is too big!", a: "这个太大了！(Zhège tài dà le!)" }
+        },
+        {
+            title: "几 (jǐ) vs 多少 (duōshao)",
+            formula: "几 + Measure Word + Noun (small number)  /  多少 + Noun (any amount)",
+            memory: "几 expects a small number (≤10), 多少 is 'how many' for any quantity.",
+            examples: [
+                { zh: "你家有几口人？", en: "How many people in your family?" },
+                { zh: "这个多少钱？", en: "How much is this?" },
+                { zh: "你几岁？", en: "How old are you? (child)" }
+            ],
+            test: { q: "How many students are there?", a: "有多少学生？(Yǒu duōshao xuésheng?)" }
+        },
+        {
+            title: "二 (èr) vs 两 (liǎng)",
+            formula: "两 + Measure Word + Noun (quantity)  /  二 for counting, telephone, order",
+            memory: "两 is the twin ('two' items), 二 is the abstract digit.",
+            examples: [
+                { zh: "两个苹果", en: "two apples" },
+                { zh: "二年级", en: "second grade" },
+                { zh: "二月", en: "February" }
+            ],
+            test: { q: "I have two brothers.", a: "我有两个哥哥。(Wǒ yǒu liǎng ge gēge.)" }
+        },
+        {
+            title: "请 + Verb – Polite Imperative",
+            formula: "请 + Verb + (Object)",
+            memory: "请 is the magic word that turns a command into a polite request.",
+            examples: [
+                { zh: "请坐。", en: "Please sit down." },
+                { zh: "请喝茶。", en: "Please have some tea." }
+            ],
+            test: { q: "Please say it again.", a: "请再说一遍。(Qǐng zài shuō yí biàn.)" }
+        }
+    ],
+    hsk2: [
+        {
+            title: "了 (le) – Completed Action & Change of State",
+            formula: "Verb + 了 + Object (completed)  /  Sentence + 了 (new situation)",
+            memory: "了 is a red checkmark ✅ that stamps 'done'. Also a flag for a new state.",
+            examples: [
+                { zh: "我买了三本书。", en: "I bought three books." },
+                { zh: "你吃饭了吗？——吃了。", en: "Did you eat? — Yes, I did." },
+                { zh: "下雨了。", en: "It's raining (change)." },
+                { zh: "我现在明白了。", en: "Now I understand (new state)." }
+            ],
+            test: { q: "He has already left.", a: "他已经走了。(Tā yǐjīng zǒu le.)" }
+        },
+        {
+            title: "过 (guo) – Past Experience",
+            formula: "Verb + 过 + Object",
+            memory: "过 is a stamp in your passport: you've been there, done that.",
+            examples: [
+                { zh: "我去过中国。", en: "I have been to China." },
+                { zh: "你吃过北京烤鸭吗？", en: "Have you ever eaten Beijing roast duck?" },
+                { zh: "我没看过这部电影。", en: "I haven't seen this movie." }
+            ],
+            test: { q: "I have never drunk Chinese tea.", a: "我没喝过中国茶。(Wǒ méi hē guò Zhōngguó chá.)" }
+        },
+        {
+            title: "着 (zhe) – Continuous State",
+            formula: "Verb + 着 (+ Object) (state)  /  Verb1 + 着 + Verb2 (simultaneous action)",
+            memory: "着 is a camera snapshot: the action is frozen in a state of being.",
+            examples: [
+                { zh: "门开着。", en: "The door is open." },
+                { zh: "他笑着说。", en: "He said, smiling." },
+                { zh: "她穿着一件红色的衣服。", en: "She is wearing a red dress." }
+            ],
+            test: { q: "He stood there waiting for me.", a: "他在那儿站着等我。(Tā zài nàr zhànzhe děng wǒ.)" }
+        },
+        {
+            title: "正在 / 在 – Action in Progress",
+            formula: "Subject + (正)在 + Verb + (Object) + (呢)",
+            memory: "正在 is the 'right now' spotlight. Often paired with 呢.",
+            examples: [
+                { zh: "我在吃饭。", en: "I am eating." },
+                { zh: "他正在睡觉呢。", en: "He is sleeping." },
+                { zh: "妈妈在洗衣服。", en: "Mom is washing clothes." }
+            ],
+            test: { q: "What are you doing? I'm studying.", a: "你在做什么？我在学习。(Nǐ zài zuò shénme? Wǒ zài xuéxí.)" }
+        },
+        {
+            title: "别 (bié) – Negative Imperative (Don't!)",
+            formula: "别 + Verb + (Object) (+了)",
+            memory: "别 is the stop sign – 'Don't do it!'",
+            examples: [
+                { zh: "别走！", en: "Don't go!" },
+                { zh: "别看手机了。", en: "Stop looking at your phone." }
+            ],
+            test: { q: "Don't speak so fast.", a: "别说得太快。(Bié shuō de tài kuài.)" }
+        },
+        {
+            title: "要 (yào) – Want / Going to",
+            formula: "Subject + 要 + Verb (Phrase)",
+            memory: "Yell 'yao!' when you really want something or it's about to happen.",
+            examples: [
+                { zh: "我要学中文。", en: "I want to learn Chinese." },
+                { zh: "天要下雨了。", en: "It's going to rain." }
+            ],
+            test: { q: "I'm going to sleep.", a: "我要睡觉了。(Wǒ yào shuìjiào le.)" }
+        },
+        {
+            title: "快要…了 / 要…了 – About to happen",
+            formula: "快要 + Verb/Event + 了  / 要 + Verb + 了",
+            memory: "The fuse is lit – something is about to explode into reality!",
+            examples: [
+                { zh: "火车快要开了。", en: "The train is about to leave." },
+                { zh: "我们要考试了。", en: "We are about to have an exam." }
+            ],
+            test: { q: "The movie is about to start.", a: "电影快要开始了。(Diànyǐng kuàiyào kāishǐ le.)" }
+        },
+        {
+            title: "比 (bǐ) – Comparison",
+            formula: "A + 比 + B + Adjective",
+            memory: "Two sumo wrestlers; the crowd shouts 'Bee! Bee!' as the bigger pushes the smaller.",
+            examples: [
+                { zh: "今天比昨天冷。", en: "Today is colder than yesterday." },
+                { zh: "他比我高。", en: "He is taller than me." }
+            ],
+            test: { q: "This book is more expensive than that one.", a: "这本书比那本贵。(Zhè běn shū bǐ nà běn guì.)" }
+        },
+        {
+            title: "跟/和……一样 – Equal Comparison",
+            formula: "A + 跟/和 + B + 一样 (+ Adj)",
+            memory: "Twins with 'same' T-shirts: yīyàng = equal yin-yang.",
+            examples: [
+                { zh: "我跟你一样大。", en: "I am the same age as you." },
+                { zh: "中国菜和日本菜一样好吃吗？", en: "Is Chinese food as tasty as Japanese?" },
+                { zh: "这个跟那个不一样。", en: "This and that are not the same." }
+            ],
+            test: { q: "He is as tall as me.", a: "他跟我一样高。(Tā gēn wǒ yíyàng gāo.)" }
+        },
+        {
+            title: "没有……那么/这么 – Not as… as",
+            formula: "A + 没有 + B + (那么/这么) + Adjective",
+            memory: "The gap is missing – A doesn't possess that quality to B's level.",
+            examples: [
+                { zh: "我没有他高。", en: "I am not as tall as him." },
+                { zh: "今天没有昨天那么冷。", en: "Today isn't as cold as yesterday." }
+            ],
+            test: { q: "This phone isn't as good as that one.", a: "这个手机没有那个好。(Zhège shǒujī méiyǒu nàge hǎo.)" }
+        },
+        {
+            title: "是……的 – Emphasize Time/Place/Manner",
+            formula: "Subject + 是 + Time/Place/Manner + Verb + 的",
+            memory: "Shine a spotlight on when/where/how, not the action itself.",
+            examples: [
+                { zh: "我是昨天来的。", en: "It was yesterday that I came." },
+                { zh: "你是坐飞机来的吗？", en: "Did you come by plane?" },
+                { zh: "我们是在北京认识的。", en: "We met in Beijing." }
+            ],
+            test: { q: "I bought this at that store.", a: "我是在那个商店买的。(Wǒ shì zài nàge shāngdiàn mǎi de.)" }
+        },
+        {
+            title: "就 (jiù) & 才 (cái) – Earlier/Later than Expected",
+            formula: "Time + 就 + Verb (happens early)  /  Time + 才 + Verb (happens late)",
+            memory: "就 is the early bird; 才 is the snail that arrives late.",
+            examples: [
+                { zh: "我六点就起床了。", en: "I got up as early as six." },
+                { zh: "他十点才来。", en: "He didn't come until ten." }
+            ],
+            test: { q: "She didn't finish until midnight.", a: "她半夜才写完。(Tā bànyè cái xiěwán.)" }
+        },
+        {
+            title: "还 (hái) – Still / Also",
+            formula: "Subject + 还 + Verb/Adj",
+            memory: "还 is the 'still' holding a cup, or piling on another item.",
+            examples: [
+                { zh: "你还在看书？", en: "You are still reading?" },
+                { zh: "他有一个弟弟，还有一个妹妹。", en: "He has a younger brother, and also a younger sister." },
+                { zh: "我还没吃饭。", en: "I haven't eaten yet." }
+            ],
+            test: { q: "Do you still want it?", a: "你还要吗？(Nǐ hái yào ma?)" }
+        },
+        {
+            title: "已经……了 – Already",
+            formula: "已经 + Verb/Adj + 了",
+            memory: "已经 is the 'already' clock, always ticking with 了.",
+            examples: [
+                { zh: "他已经走了。", en: "He has already left." },
+                { zh: "我已经吃过了。", en: "I've already eaten." }
+            ],
+            test: { q: "She is already 20.", a: "她已经二十岁了。(Tā yǐjīng èrshí suì le.)" }
+        },
+        {
+            title: "再 (zài) – Future Again",
+            formula: "再 + Verb (future repetition)",
+            memory: "再 is the 'next time' button – it always points forward.",
+            examples: [
+                { zh: "明天再来。", en: "Come again tomorrow." },
+                { zh: "请再说一遍。", en: "Please say it again." },
+                { zh: "再见！", en: "Goodbye (see you again)." }
+            ],
+            test: { q: "I will call you again.", a: "我会再给你打电话。(Wǒ huì zài gěi nǐ dǎ diànhuà.)" }
+        },
+        {
+            title: "又 (yòu) – Past Again (often negative)",
+            formula: "又 + Verb + 了",
+            memory: "又 is the groan 'again?!', often for unwanted repeats in the past.",
+            examples: [
+                { zh: "你又迟到了！", en: "You're late again!" },
+                { zh: "他又来了。", en: "He came again." }
+            ],
+            test: { q: "I made the same mistake again.", a: "我又犯了同样的错误。(Wǒ yòu fànle tóngyàng de cuòwù.)" }
+        },
+        {
+            title: "从……到…… – From… to…",
+            formula: "从 + Time/Place + 到 + Time/Place",
+            memory: "Draw a line from A to B – 从 is start, 到 is end.",
+            examples: [
+                { zh: "从我家到学校很近。", en: "From my home to school is very close." },
+                { zh: "我从早上八点到下午五点上班。", en: "I work from 8 AM to 5 PM." }
+            ],
+            test: { q: "How far from here to the station?", a: "从这儿到车站多远？(Cóng zhèr dào chēzhàn duō yuǎn?)" }
+        },
+        {
+            title: "离 (lí) – Distance from",
+            formula: "Place1 + 离 + Place2 + 远/近",
+            memory: "离 measures the gap – it's the ruler between two locations.",
+            examples: [
+                { zh: "我家离学校不远。", en: "My home is not far from school." },
+                { zh: "这儿离机场很远。", en: "It's far from here to the airport." }
+            ],
+            test: { q: "The hospital is very close.", a: "医院离这儿很近。(Yīyuàn lí zhèr hěn jìn.)" }
+        },
+        {
+            title: "因为……所以…… – Because… So…",
+            formula: "因为 + Reason + 所以 + Result",
+            memory: "Cause and effect train: engine 因为 pulls the carriage 所以.",
+            examples: [
+                { zh: "因为下雨，所以我不出去。", en: "Because it's raining, I won't go out." }
+            ],
+            test: { q: "Because he was tired, he went to bed early.", a: "因为他累了，所以他很早就睡了。(Yīnwèi tā lèi le, suǒyǐ tā hěn zǎo jiù shuì le.)" }
+        },
+        {
+            title: "但是 / 可是 – But",
+            formula: "Clause1, 但是/可是 + Clause2",
+            memory: "The big 'BUT' that flips the direction.",
+            examples: [
+                { zh: "我想去，但是我没有时间。", en: "I want to go, but I don't have time." }
+            ],
+            test: { q: "He is tall, but his brother is short.", a: "他很高，但是他弟弟很矮。(Tā hěn gāo, dànshì tā dìdi hěn ǎi.)" }
+        },
+        {
+            title: "虽然……但是…… – Although… Still…",
+            formula: "虽然 + Fact + 但是 + Contrast",
+            memory: "虽然 sets up a hurdle, 但是 jumps over it.",
+            examples: [
+                { zh: "虽然累，但是开心。", en: "Although tired, I'm happy." }
+            ],
+            test: { q: "Although it rained, they still went.", a: "虽然下雨了，但是他们还是去了。(Suīrán xià yǔ le, dànshì tāmen háishì qù le.)" }
+        },
+        {
+            title: "如果……就…… – If… Then…",
+            formula: "如果 + Condition + 就 + Result",
+            memory: "Swipe the 'if' card, the 'then' door opens.",
+            examples: [
+                { zh: "如果下雨，我就不去。", en: "If it rains, I won't go." }
+            ],
+            test: { q: "If you want to learn Chinese, you should practice every day.", a: "如果你想学中文，你就应该每天练习。(Rúguǒ nǐ xiǎng xué Zhōngwén, nǐ jiù yīnggāi měi tiān liànxí.)" }
+        },
+        {
+            title: "可能 (kěnéng) – Probably / Maybe",
+            formula: "可能 + Verb/Adj",
+            memory: "可能 is the weather forecast – not certain, but likely.",
+            examples: [
+                { zh: "明天可能下雨。", en: "It may rain tomorrow." },
+                { zh: "他可能不知道。", en: "He probably doesn't know." }
+            ],
+            test: { q: "It might be true.", a: "可能是真的。(Kěnéng shì zhēn de.)" }
+        },
+        {
+            title: "一点儿 / 有一点儿 – A Little",
+            formula: "Adj + 一点儿 (a little more)  /  有一点儿 + Adj (a bit too)",
+            memory: "一点儿 after adjective wants a small change; 有一点儿 before adjective complains slightly.",
+            examples: [
+                { zh: "便宜一点儿吧。", en: "A little cheaper please." },
+                { zh: "我有一点儿累。", en: "I'm a little tired." }
+            ],
+            test: { q: "This is a bit too salty.", a: "这个有一点儿咸。(Zhège yǒu yìdiǎnr xián.)" }
+        },
+        {
+            title: "一下 (yíxià) – Briefly / Try a little",
+            formula: "Verb + 一下 + Object",
+            memory: "A quick tap – 'just a moment'.",
+            examples: [
+                { zh: "请等一下。", en: "Please wait a moment." },
+                { zh: "我看一下。", en: "Let me take a look." }
+            ],
+            test: { q: "Come and sit for a while.", a: "过来坐一下。(Guòlái zuò yíxià.)" }
+        },
+        {
+            title: "多 + Adj? – How Adj? (Question)",
+            formula: "多 + Adjective? (asking degree)",
+            memory: "多 stands on its toes to ask 'how much?' of an adjective.",
+            examples: [
+                { zh: "这个包多大？", en: "How big is this bag?" },
+                { zh: "你多高？", en: "How tall are you?" }
+            ],
+            test: { q: "How far is it?", a: "多远？(Duō yuǎn?)" }
+        },
+        {
+            title: "为什么 / 怎么 – Why & How come?",
+            formula: "为什么 (reason) / 怎么 (how come, unexpected)",
+            memory: "为什么 asks for a reason, 怎么 often shows surprise.",
+            examples: [
+                { zh: "你为什么学中文？", en: "Why do you learn Chinese?" },
+                { zh: "你怎么没来？", en: "How come you didn't come?" }
+            ],
+            test: { q: "Why are you so happy?", a: "你为什么这么高兴？(Nǐ wèishénme zhème gāoxìng?)" }
+        },
+        {
+            title: "有时（候）…有时（候）… – Sometimes… sometimes…",
+            formula: "有时候 + Clause1 + 有时候 + Clause2",
+            memory: "A pendulum swinging between two states.",
+            examples: [
+                { zh: "有时候我吃米饭，有时候吃面条。", en: "Sometimes I eat rice, sometimes noodles." }
+            ],
+            test: { q: "Sometimes he is happy, sometimes sad.", a: "他有时候高兴，有时候难过。(Tā yǒushíhou gāoxìng, yǒushíhou nánguò.)" }
+        },
+        {
+            title: "Verb Reduplication (AA / A一A / ABAB)",
+            formula: "单音节: 看看 (look) / 双音节: 休息休息 (rest a bit)",
+            memory: "Softens the action – makes it casual and brief.",
+            examples: [
+                { zh: "你看看这本书。", en: "Take a look at this book." },
+                { zh: "我想休息休息。", en: "I want to rest a bit." }
+            ],
+            test: { q: "Let me think about it.", a: "我想一想。(Wǒ xiǎng yì xiǎng.)" }
+        },
+        {
+            title: "Duration (时量补语)",
+            formula: "Verb + 了 + Duration + (的) + Object",
+            memory: "Attach your stopwatch right after the verb to state how long.",
+            examples: [
+                { zh: "我学了三年中文。", en: "I've studied Chinese for 3 years." },
+                { zh: "他睡了一个小时觉。", en: "He slept for an hour." }
+            ],
+            test: { q: "I waited for you for 20 minutes.", a: "我等了你二十分钟。(Wǒ děngle nǐ èrshí fēnzhōng.)" }
+        },
+        {
+            title: "Frequency (动量补语) – 次/遍",
+            formula: "Verb + 过/了 + Number + 次/遍 (+ Object)",
+            memory: "次 counts times; 遍 counts complete run-throughs.",
+            examples: [
+                { zh: "我看过三次中国电影。", en: "I've watched Chinese movies three times." },
+                { zh: "这本书我看了两遍。", en: "I've read this book twice (cover to cover)." }
+            ],
+            test: { q: "Please say it again (= one more time from the start).", a: "请再说一遍。(Qǐng zài shuō yí biàn.)" }
+        },
+        {
+            title: "Result Complements (结果补语) – 完/到/见/懂/好/会",
+            formula: "Verb + 完/到/见/懂/好/会/对/错…",
+            memory: "Superhero masks for verbs: 完 = finish, 到 = achieve, 见 = perceive, 懂 = understand.",
+            examples: [
+                { zh: "我写完作业了。", en: "I finished my homework." },
+                { zh: "你听懂了吗？", en: "Did you understand?" },
+                { zh: "我看见了一只猫。", en: "I saw a cat." },
+                { zh: "他没买到火车票。", en: "He didn't succeed in buying a ticket." }
+            ],
+            test: { q: "I didn't see him.", a: "我没看见他。(Wǒ méi kànjiàn tā.)" }
+        }
+    ],
+    hsk3: [
+        {
+            title: "Potential Complements (可能补语)",
+            formula: "Verb + 得 + Result (can)  /  Verb + 不 + Result (cannot)",
+            memory: "Gate opens (得) to possibility, wall (不) blocks it.",
+            examples: [
+                { zh: "我看得懂中文书。", en: "I can understand Chinese books." },
+                { zh: "我听不懂广东话。", en: "I can't understand Cantonese." },
+                { zh: "这么重的箱子，你拿得动吗？", en: "Can you carry this heavy box?" },
+                { zh: "我吃不完这么多饭。", en: "I can't finish all this rice." }
+            ],
+            test: { q: "I can't finish this homework.", a: "我写不完这个作业。(Wǒ xiě bù wán zhège zuòyè.)" }
+        },
+        {
+            title: "Simple Directional Complements (来/去)",
+            formula: "Verb + 来 (towards speaker)  /  Verb + 去 (away)",
+            memory: "A magnet in your chest pulls 来, pushes 去.",
+            examples: [
+                { zh: "他回来了。", en: "He came back." },
+                { zh: "你进来吧。", en: "Come in." }
+            ],
+            test: { q: "Come down quickly!", a: "快下来！(Kuài xiàlái!)" }
+        },
+        {
+            title: "Compound Directional Complements",
+            formula: "Verb + 上/下/进/出/回/过/起 + 来/去",
+            memory: "Elevator buttons: 上来 (come up), 下去 (go down).",
+            examples: [
+                { zh: "他跑上来了。", en: "He ran up (toward me)." },
+                { zh: "你走进去吧。", en: "Go inside (away)." },
+                { zh: "她从包里拿出来一本书。", en: "She took out a book." },
+                { zh: "鸟飞起来了。", en: "The bird flew up." }
+            ],
+            test: { q: "He took out his phone.", a: "他从口袋里拿出手机来。(Tā cóng kǒudài lǐ ná chū shǒujī lái.)" }
+        },
+        {
+            title: "Directional Complement Extended Meanings",
+            formula: "Verb + 出来/下来/起来/下去 (figurative)",
+            memory: "出来 = figure out; 下来 = settle; 起来 = start/seem; 下去 = continue.",
+            examples: [
+                { zh: "我认出他来了。", en: "I recognized him." },
+                { zh: "安静下来。", en: "Calm down." },
+                { zh: "看起来不错。", en: "It looks good." },
+                { zh: "说下去。", en: "Continue talking." },
+                { zh: "他笑起来了。", en: "He started laughing." }
+            ],
+            test: { q: "Suddenly he started crying.", a: "他突然哭起来了。(Tā tūrán kū qǐlái le.)" }
+        },
+        {
+            title: "把 (bǎ) – Disposal Construction",
+            formula: "Subject + 把 + Object + Verb + (Complement/了/着/Redup)",
+            memory: "A big hand 把 grabs the object and does something to it.",
+            examples: [
+                { zh: "请把门关上。", en: "Please close the door." },
+                { zh: "我把书放在桌子上了。", en: "I put the book on the table." },
+                { zh: "你把饭吃完了吗？", en: "Did you finish the food?" }
+            ],
+            test: { q: "He broke my phone.", a: "他把我的手机弄坏了。(Tā bǎ wǒ de shǒujī nòng huài le.)" }
+        },
+        {
+            title: "被 (bèi) – Passive Voice",
+            formula: "Receiver + 被 (+ Doer) + Verb + (Complement/了)",
+            memory: "A turtle (bèi) caught in a net – receives the action.",
+            examples: [
+                { zh: "我的自行车被小偷偷走了。", en: "My bike was stolen by a thief." },
+                { zh: "电脑被他弄坏了。", en: "The computer was broken by him." },
+                { zh: "他被老师批评了。", en: "He was criticized by the teacher." }
+            ],
+            test: { q: "My wallet was stolen.", a: "我的钱包被偷了。(Wǒ de qiánbāo bèi tōu le.)" }
+        },
+        {
+            title: "的 / 地 / 得 – Three de's",
+            formula: "的 + Noun (possessive)  /  地 + Verb (adverbial)  /  Verb + 得 + Complement (degree)",
+            memory: "的 links to things, 地 describes actions, 得 reveals results.",
+            examples: [
+                { zh: "我的书 (my book)", en: "my book" },
+                { zh: "高兴地说 (happily say)", en: "say happily" },
+                { zh: "跑得快 (run fast)", en: "run fast" }
+            ],
+            test: { q: "She writes very well.", a: "她写得很好。(Tā xiě de hěn hǎo.)" }
+        },
+        {
+            title: "Degree Complement (状态补语)",
+            formula: "Verb + 得 + Adverb/Adjective + (Description)",
+            memory: "得 opens a window to describe how the action goes.",
+            examples: [
+                { zh: "她累得不想说话。", en: "She is so tired she doesn't want to talk." },
+                { zh: "大卫高兴得跳起来。", en: "David was so happy he jumped." },
+                { zh: "他汉语说得很流利。", en: "He speaks Chinese fluently." }
+            ],
+            test: { q: "I am so hungry I could eat a horse.", a: "我饿得能吃下一头牛。(Wǒ è de néng chī xià yì tóu niú.)" }
+        },
+        {
+            title: "越来越 + Adj – More and More",
+            formula: "越来越 + Adjective / Mental Verb",
+            memory: "An upward graph 📈; it just keeps climbing.",
+            examples: [
+                { zh: "天气越来越热了。", en: "The weather is getting hotter." },
+                { zh: "他汉语说得越来越好。", en: "His Chinese is getting better." }
+            ],
+            test: { q: "Chinese is getting harder.", a: "中文越来越难了。(Zhōngwén yuè lái yuè nán le.)" }
+        },
+        {
+            title: "一…也/都 + 不/没 – Complete Negation",
+            formula: "一 + Measure Word + Noun + 也/都 + 不/没 + Verb",
+            memory: "Not even a single crumb! Emphatic zero.",
+            examples: [
+                { zh: "我一分钱都没有。", en: "I don't have a single penny." },
+                { zh: "今天一点儿也不冷。", en: "It's not cold at all today." },
+                { zh: "他一句汉语都不会说。", en: "He can't speak a word of Chinese." }
+            ],
+            test: { q: "He didn't drink even one cup of coffee.", a: "他一杯咖啡都没喝。(Tā yì bēi kāfēi dōu méi hē.)" }
+        },
+        {
+            title: "连…都/也 – Even… (Emphasis)",
+            formula: "连 + Extreme Case + 都/也 + Verb/Adj",
+            memory: "Even the least expected case fits this rule. 连 = 'even'.",
+            examples: [
+                { zh: "连三岁小孩都知道。", en: "Even a three-year-old knows." },
+                { zh: "他连早饭也没吃。", en: "He didn't even eat breakfast." }
+            ],
+            test: { q: "Even I can do it.", a: "连我都能做。(Lián wǒ dōu néng zuò.)" }
+        },
+        {
+            title: "除了…以外 – Besides / Except",
+            formula: "除了 + Noun/VP + (以外) + 也/还/都 + …",
+            memory: "A circle with a special guest outside.",
+            examples: [
+                { zh: "除了中文以外，我也学日文。", en: "Besides Chinese, I study Japanese." },
+                { zh: "除了他，我们都去了。", en: "Except him, we all went." }
+            ],
+            test: { q: "Apart from coffee, I also like tea.", a: "除了咖啡以外，我还喜欢茶。(Chúle kāfēi yǐwài, wǒ hái xǐhuan chá.)" }
+        },
+        {
+            title: "只要…就… – As long as…",
+            formula: "只要 + Condition + 就 + Result",
+            memory: "One key opens the door instantly.",
+            examples: [
+                { zh: "只要努力，就能学好。", en: "As long as you work hard, you can learn well." }
+            ],
+            test: { q: "As long as you practice every day, you will improve.", a: "只要你每天练习，就会进步。(Zhǐyào nǐ měitiān liànxí, jiù huì jìnbù.)" }
+        },
+        {
+            title: "只有…才… – Only if…",
+            formula: "只有 + Exclusive Condition + 才 + Result",
+            memory: "Only this single path leads to the treasure.",
+            examples: [
+                { zh: "只有多听多说，才能进步快。", en: "Only by listening and speaking more can you improve quickly." }
+            ],
+            test: { q: "Only if you finish homework can you go out.", a: "只有写完作业，你才能出去。(Zhǐyǒu xiěwán zuòyè, nǐ cái néng chūqù.)" }
+        },
+        {
+            title: "一边…一边… – Doing two things simultaneously",
+            formula: "一边 + Verb1 + 一边 + Verb2",
+            memory: "Two hands working at the same time.",
+            examples: [
+                { zh: "他一边吃饭一边看电视。", en: "He eats while watching TV." }
+            ],
+            test: { q: "I like to listen to music while running.", a: "我喜欢一边跑步一边听音乐。(Wǒ xǐhuan yìbiān pǎobù yìbiān tīng yīnyuè.)" }
+        },
+        {
+            title: "又…又… – Both… and…",
+            formula: "又 + Adj/Verb + 又 + Adj/Verb",
+            memory: "Two positive traits on a seesaw balancing.",
+            examples: [
+                { zh: "又便宜又好吃。", en: "Both cheap and delicious." },
+                { zh: "他又高又帅。", en: "He is tall and handsome." }
+            ],
+            test: { q: "This room is clean and tidy.", a: "这个房间又干净又整齐。(Zhège fángjiān yòu gānjìng yòu zhěngqí.)" }
+        },
+        {
+            title: "不但…而且… – Not only… but also…",
+            formula: "不但 + Fact1 + 而且 + Fact2",
+            memory: "A staircase going up – each step adds more.",
+            examples: [
+                { zh: "他不但会说汉语，而且说得很好。", en: "He not only speaks Chinese, but speaks it well." }
+            ],
+            test: { q: "She not only sings but also dances.", a: "她不但会唱歌，而且会跳舞。(Tā búdàn huì chànggē, érqiě huì tiàowǔ.)" }
+        },
+        {
+            title: "还是 vs 或者 – Or in Questions vs Statements",
+            formula: "还是 (questions)  /  或者 (statements)",
+            memory: "还是 is the question fork; 或者 is the statement fork.",
+            examples: [
+                { zh: "你想喝茶还是咖啡？", en: "Do you want tea or coffee?" },
+                { zh: "明天或者后天去。", en: "Go tomorrow or the day after." }
+            ],
+            test: { q: "Should I buy the red one or the blue one?", a: "我买红色的还是蓝色的？(Wǒ mǎi hóngsè de háishì lánsè de?)" }
+        },
+        {
+            title: "对…来说 – As far as… is concerned",
+            formula: "对 + Person/Group + 来说 + Comment",
+            memory: "Put yourself in someone's shoes – 'for me, speaking'",
+            examples: [
+                { zh: "对我来说，汉字很难。", en: "For me, Chinese characters are hard." }
+            ],
+            test: { q: "For many people, health is the most important.", a: "对很多人来说，健康最重要。(Duì hěn duō rén lái shuō, jiànkāng zuì zhòngyào.)" }
+        },
+        {
+            title: "为 / 为了 – For the sake of",
+            formula: "为了 + Goal + Action",
+            memory: "为了 is the 'in order to' flag.",
+            examples: [
+                { zh: "为了学好汉语，我每天练习。", en: "To learn Chinese well, I practice every day." }
+            ],
+            test: { q: "I came here for you.", a: "我是为了你才来的。(Wǒ shì wèile nǐ cái lái de.)" }
+        },
+        {
+            title: "以为 (yǐwéi) – Thought (mistakenly)",
+            formula: "Subject + 以为 + Clause (wrong assumption)",
+            memory: "A foggy guess that turned out wrong.",
+            examples: [
+                { zh: "我以为今天会下雨。", en: "I thought it would rain today." }
+            ],
+            test: { q: "I thought he was Chinese.", a: "我以为他是中国人。(Wǒ yǐwéi tā shì Zhōngguó rén.)" }
+        },
+        {
+            title: "比较 + Adj – Relatively / Quite",
+            formula: "比较 + Adjective",
+            memory: "比较 is the 'kind of' modifier – not extreme.",
+            examples: [
+                { zh: "这个房间比较大。", en: "This room is relatively big." }
+            ],
+            test: { q: "This book is quite interesting.", a: "这本书比较有意思。(Zhè běn shū bǐjiào yǒu yìsi.)" }
+        },
+        {
+            title: "挺…的 (tǐng…de) – Quite / Very",
+            formula: "挺 + Adjective + 的",
+            memory: "A warm, colloquial 'quite'. Often with 的.",
+            examples: [
+                { zh: "我挺好的。", en: "I'm quite well." },
+                { zh: "这个菜挺好吃的。", en: "This dish is quite tasty." }
+            ],
+            test: { q: "It's pretty far.", a: "挺远的。(Tǐng yuǎn de.)" }
+        },
+        {
+            title: "极了 (jíle) – Extremely (post-adjective)",
+            formula: "Adjective + 极了",
+            memory: "The superlative rocket: attached after the adjective.",
+            examples: [
+                { zh: "好极了！", en: "Excellent!" },
+                { zh: "他高兴极了。", en: "He is extremely happy." }
+            ],
+            test: { q: "It's extremely cold outside.", a: "外面冷极了。(Wàimiàn lěng jíle.)" }
+        },
+        {
+            title: "并不 / 并没有 – Not at all (contrary to expectation)",
+            formula: "Subject + 并 + 不/没 + Adjective/Verb",
+            memory: "Push back against a wrong assumption.",
+            examples: [
+                { zh: "我并不累。", en: "I'm not tired at all (contrary to what you think)." },
+                { zh: "他并没有去过中国。", en: "He hasn't actually been to China." }
+            ],
+            test: { q: "I actually don't like coffee.", a: "我并不喜欢咖啡。(Wǒ bìng bù xǐhuan kāfēi.)" }
+        },
+        {
+            title: "差点儿 (chàdiǎnr) – Almost (usually negative outcome)",
+            formula: "差点儿 + Verb (negative meaning + 没 = same meaning)",
+            memory: "A stumble at the finish line – almost did/didn't.",
+            examples: [
+                { zh: "我差点儿迟到了。", en: "I almost was late." },
+                { zh: "他差点儿没赶上火车。", en: "He almost missed the train (same as he almost caught it, but negative)." }
+            ],
+            test: { q: "I almost fell down.", a: "我差点儿摔倒了。(Wǒ chàdiǎnr shuāidǎo le.)" }
+        },
+        {
+            title: "一直/总是/终于/几乎 – High‑frequency adverbs",
+            formula: "一直 (continuously) / 总是 (always) / 终于 (finally) / 几乎 (almost)",
+            memory: "一直 = straight line; 总是 = repetitive habit; 终于 = relieving arrival; 几乎 = near miss.",
+            examples: [
+                { zh: "我一直在这家公司上班。", en: "I have been working at this company continuously." },
+                { zh: "他总是迟到。", en: "He is always late." },
+                { zh: "你终于到了！", en: "You have finally arrived!" },
+                { zh: "头发几乎全白了。", en: "His hair is almost all white." }
+            ],
+            test: { q: "She finally passed the exam.", a: "她终于通过考试了。(Tā zhōngyú tōngguò kǎoshì le.)" }
+        },
+        {
+            title: "有的…有的… – Some… some…",
+            formula: "有的 + Noun/VP + 有的 + Noun/VP",
+            memory: "Split a group into pieces.",
+            examples: [
+                { zh: "有的人喜欢看书，有的人喜欢运动。", en: "Some people like reading, some like exercise." }
+            ],
+            test: { q: "Some are big, some are small.", a: "有的很大，有的很小。(Yǒude hěn dà, yǒude hěn xiǎo.)" }
+        },
+        {
+            title: "不是…吗？ – Rhetorical Question",
+            formula: "不是 + Statement + 吗？",
+            memory: "Turn a statement into a poke: 'Isn't it true that…?'",
+            examples: [
+                { zh: "你不是说你不去吗？", en: "Didn't you say you weren't going?" },
+                { zh: "这不是你的书吗？", en: "Isn't this your book?" }
+            ],
+            test: { q: "Isn't he a teacher?", a: "他不是老师吗？(Tā bú shì lǎoshī ma?)" }
+        },
+        {
+            title: "关于 / 根据 – About & According to",
+            formula: "关于 + Topic + Comment  /  根据 + Source + Statement",
+            memory: "关于 opens a file; 根据 cites a source.",
+            examples: [
+                { zh: "关于这个问题，我没有意见。", en: "关于这个问题，我没有意见。" },
+                { zh: "根据天气预报，明天会下雨。", en: "According to the weather forecast, it will rain tomorrow." }
+            ],
+            test: { q: "According to what he said, it's true.", a: "根据他说的，这是真的。(Gēnjù tā shuō de, zhè shì zhēn de.)" }
+        },
+        {
+            title: "无论…都… – No matter…",
+            formula: "无论 + Question word / Condition + 都 + Result",
+            memory: "A shield that blocks all conditions.",
+            examples: [
+                { zh: "无论多忙，他每天都学习。", en: "No matter how busy, he studies every day." }
+            ],
+            test: { q: "No matter what happens, I'll support you.", a: "无论发生什么，我都会支持你。(Wúlùn fāshēng shénme, wǒ dōu huì zhīchí nǐ.)" }
+        },
+        {
+            title: "越…越… – The more… the more…",
+            formula: "越 + Condition + 越 + Result",
+            memory: "A teeter-totter: one side goes up, the other goes up more.",
+            examples: [
+                { zh: "越多越好。", en: "The more, the better." },
+                { zh: "我越看越喜欢。", en: "The more I look, the more I like it." }
+            ],
+            test: { q: "The more you practice, the better you get.", a: "你越练习，水平越高。(Nǐ yuè liànxí, shuǐpíng yuè gāo.)" }
+        },
+        {
+            title: "疑问代词虚指 – Indefinite Pronouns (什么,谁,哪儿)",
+            formula: "什么/谁/哪儿 + 都/也 (anyone/anything/anywhere)",
+            memory: "Question words put on a magic hat and become 'any-'.",
+            examples: [
+                { zh: "我什么都不想吃。", en: "I don't want to eat anything." },
+                { zh: "谁都可以来。", en: "Anyone can come." },
+                { zh: "哪儿都找不到。", en: "Can't find it anywhere." }
+            ],
+            test: { q: "I don't know anything.", a: "我什么都不知道。(Wǒ shénme dōu bù zhīdào.)" }
+        },
+        {
+            title: "Separable Verbs (离合词) – 见面, 睡觉, 游泳",
+            formula: "Verb-Object pair can split: 见个面, 睡了三小时觉",
+            memory: "Like a sandwich – you can put things between the verb and its object.",
+            examples: [
+                { zh: "我们见过面。", en: "We have met." },
+                { zh: "他睡了八个小时觉。", en: "He slept for eight hours." },
+                { zh: "昨天我游了泳。", en: "Yesterday I swam." }
+            ],
+            test: { q: "I want to meet you (once).", a: "我想跟你见个面。(Wǒ xiǎng gēn nǐ jiàn ge miàn.)" }
+        }
+    ]
+}; // <--- THIS WAS THE MISSING BRACE!
+
+// ---------- RENDER CARDS ----------
+function renderCards(containerId, cards) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = cards.map((card, idx) => {
+        const examplesHtml = card.examples.map(ex =>
+            `<div class="example-row">
+                <span class="example-zh">${ex.zh}</span>
+                <span class="example-en">${ex.en}</span>
+             </div>`
+        ).join('');
+        return `
+        <div class="grammar-card">
+            <div class="grammar-title"><i class="fas fa-cube"></i> ${card.title}</div>
+            <div class="formula"><i class="fas fa-code"></i> ${card.formula}</div>
+            <div class="memory-hook"><i class="fas fa-lightbulb" style="color:var(--gold);"></i> ${card.memory}</div>
+            <div class="examples">${examplesHtml}</div>
+            <div class="test-box">
+                <div class="test-question"><i class="fas fa-vial"></i> Quick Test: ${card.test.q}</div>
+                <button class="btn" onclick="toggleAnswer(this)"><i class="fas fa-eye"></i> Show Answer</button>
+                <div class="answer-hidden">${card.test.a}</div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+renderCards('hsk1-cards', grammarData.hsk1);
+renderCards('hsk2-cards', grammarData.hsk2);
+renderCards('hsk3-cards', grammarData.hsk3);
+
+// ---------- INTERACTIVITY ----------
+function toggleAnswer(btn) {
+    const answerDiv = btn.nextElementSibling;
+    if (answerDiv.style.display === 'block') {
+        answerDiv.style.display = 'none';
+        btn.innerHTML = '<i class="fas fa-eye"></i> Show Answer';
+        btn.style.color = 'var(--text-main)';
+    } else {
+        answerDiv.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Answer';
+        btn.style.color = 'var(--gold)';
+    }
+}
+
+function toggleSection(header) {
+    const section = header.parentElement;
+    section.classList.toggle('open');
+}
+
+// ---------- FLASHCARD QUIZ LOGIC ----------
+const allCards = [...grammarData.hsk1, ...grammarData.hsk2, ...grammarData.hsk3];
+const flashcardPool = allCards.map(card => ({
+    english: card.test.q,
+    chinese: card.test.a
+}));
+
+let currentQuiz = [];
+let currentIndex = 0;
+let streak = 0;
+let sessionAnswered = false;
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function startQuiz() {
+    currentQuiz = shuffleArray([...flashcardPool]).slice(0, 10);
+    currentIndex = 0;
+    streak = 0;
+    sessionAnswered = false;
+    updateFlashcardDisplay();
+}
+
+function updateFlashcardDisplay() {
+    const fc = document.getElementById('flashcard');
+    fc.classList.remove('revealed');
+    document.getElementById('revealBtn').style.display = 'inline-flex';
+    document.getElementById('nextBtn').style.display = 'none';
+    
+    // Remove dynamic correctness buttons if they exist
+    document.querySelectorAll('.correctness-btn').forEach(b => b.remove());
+
+    if (currentIndex >= currentQuiz.length) {
+        document.getElementById('fcEnglish').innerText = "🎉 Session Complete!";
+        document.getElementById('fcChinese').innerText = "Excellent work. Ready for more?";
+        document.getElementById('fcProgress').innerText = `${currentIndex}/${currentQuiz.length}`;
+        fc.classList.add('revealed');
+        document.getElementById('revealBtn').style.display = 'none';
+        return;
+    }
+    
+    const item = currentQuiz[currentIndex];
+    document.getElementById('fcEnglish').innerText = item.english;
+    document.getElementById('fcChinese').innerText = item.chinese;
+    document.getElementById('fcProgress').innerText = `${currentIndex + 1}/${currentQuiz.length}`;
+    document.getElementById('fcStreak').innerText = streak;
+    sessionAnswered = false;
+}
+
+function revealFlashcard() {
+    if (currentIndex >= currentQuiz.length || sessionAnswered) return;
+    
+    document.getElementById('flashcard').classList.add('revealed');
+    document.getElementById('revealBtn').style.display = 'none';
+    
+    const controlsDiv = document.getElementById('fcControls');
+    
+    // Create modern validation buttons
+    const correctBtn = document.createElement('button');
+    correctBtn.className = 'btn correctness-btn';
+    correctBtn.style.borderColor = 'var(--primary)';
+    correctBtn.style.color = 'var(--primary)';
+    correctBtn.innerHTML = '<i class="fas fa-check"></i> Got it';
+    correctBtn.onclick = (e) => { 
+        e.stopPropagation();
+        streak++; 
+        handleNext(); 
+    };
+
+    const incorrectBtn = document.createElement('button');
+    incorrectBtn.className = 'btn correctness-btn';
+    incorrectBtn.style.borderColor = 'var(--danger)';
+    incorrectBtn.style.color = 'var(--danger)';
+    incorrectBtn.innerHTML = '<i class="fas fa-times"></i> Missed';
+    incorrectBtn.onclick = (e) => { 
+        e.stopPropagation();
+        streak = 0; 
+        handleNext(); 
+    };
+
+    controlsDiv.appendChild(correctBtn);
+    controlsDiv.appendChild(incorrectBtn);
+    sessionAnswered = true;
+}
+
+function handleNext() {
+    document.getElementById('fcStreak').innerText = streak;
+    document.querySelectorAll('.correctness-btn').forEach(b => b.remove());
+    document.getElementById('nextBtn').style.display = 'inline-flex';
+}
+
+function nextFlashcard() {
+    if (currentIndex < currentQuiz.length) {
+        currentIndex++;
+        updateFlashcardDisplay();
+    }
+}
+
+function resetQuiz() {
+    startQuiz();
+}
+
+// ---------- TAB SWITCHING ----------
+document.getElementById('learnModeBtn').addEventListener('click', function() {
+    document.getElementById('learnMode').style.display = 'block';
+    document.getElementById('flashcardMode').style.display = 'none';
+    this.classList.add('active');
+    document.getElementById('flashcardModeBtn').classList.remove('active');
+});
+
+document.getElementById('flashcardModeBtn').addEventListener('click', function() {
+    document.getElementById('learnMode').style.display = 'none';
+    document.getElementById('flashcardMode').style.display = 'block';
+    this.classList.add('active');
+    document.getElementById('learnModeBtn').classList.remove('active');
+    if (currentQuiz.length === 0) startQuiz();
+});
+
+// Initialize on load
+window.addEventListener('load', startQuiz);
+</script>
+</body>
+</html>
